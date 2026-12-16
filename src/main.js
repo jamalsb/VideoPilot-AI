@@ -55,6 +55,8 @@ function refresh() {
 async function detectGPU() {
   const status = $('gpuStatus');
   try { gpuMode = await checkWebGPU(); } catch { gpuMode = 'none'; }
+  $('gpuStatus').textContent = gpuMode === 'fp16' ? '✓ WebGPU ready · Fast AI mode available' : gpuMode === 'fp32' ? '✓ WebGPU ready · Compatibility mode (slower)' : 'WebGPU unavailable · Use desktop Chrome or Edge on a supported computer';
+  $('gpuStatus').classList.toggle('gpu-unavailable', gpuMode === 'none');
   refresh();
 }
 function clearResult() {
