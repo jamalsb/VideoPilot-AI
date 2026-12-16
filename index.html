@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="Enhance and upscale videos privately in your browser with on-device AI. No account and no video uploads.">
+  <title>VideoPilot AI | Private Video Enhancer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="VideoPilot AI home">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8.5 24.5 16 7 23.5z" fill="currentColor"/><path d="M5 4.5h22v23H5z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/></svg></span>
+      <span>VideoPilot <b>AI</b></span>
+    </a>
+    <div class="top-pills"><span class="live-dot"></span><span>PRIVATE BY DESIGN</span><span class="free-pill">FREE</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> ON-DEVICE VIDEO ENHANCEMENT</div>
+      <h1>Give every frame<br><span class="gradient-text">a second life.</span></h1>
+      <p class="hero-copy">Upscale and enhance your videos with AI, right in your browser. Your files stay on your device. No account, no upload, no watermark.</p>
+      <div class="trust-row"><span>✓ Your video stays private</span><span>✓ No subscription</span><span>✓ MP4 download</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Video enhancer">
+      <div class="workspace-head">
+        <div><div class="step-label">01 / ADD YOUR VIDEO</div><h2>Start with a clip</h2></div>
+        <span class="local-tag"><span class="live-dot"></span> LOCAL PROCESSING</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="videoFile">
+        <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm">
+        <span class="upload-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V8m0 0-8 8m8-8 8 8M9 29v10a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <strong>Drop your video here</strong>
+        <span class="drop-sub">or <u>browse files</u> on your device</span>
+        <span class="file-types">MP4 · MOV · WEBM</span>
+      </label>
+      <div class="file-summary" id="fileSummary" hidden>
+        <div class="file-icon">MP4</div><div class="file-info"><strong id="fileName">video.mp4</strong><span id="fileMeta">1920 × 1080 · 00:12</span></div><button class="text-button" id="removeFile" type="button">Remove</button>
+      </div>
+
+      <div class="settings">
+        <div class="workspace-head compact-head"><div><div class="step-label">02 / CHOOSE OUTPUT</div><h2>Enhancement settings</h2></div></div>
+        <div class="setting-grid">
+          <label class="setting-card"><span class="setting-title">AI output</span><select id="output"><option value="1080p">Full HD · 1080p</option><option value="2x">2× original resolution</option></select><small>AI detail recovery with Real-ESRGAN</small></label>
+          <div class="setting-card mode-card"><span class="setting-title">AI engine</span><div class="engine-value"><span class="engine-dot"></span> Real-ESRGAN</div><small>Runs on your device's graphics processor</small></div>
+        </div>
+        <div class="cap-note"><span>ⓘ</span><p>This first release supports AI output up to Full HD. 4K export is not enabled yet. Processing speed depends on your browser and GPU.</p></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="previewBtn" type="button" disabled>Test 3 seconds</button>
+        <button class="btn btn-primary" id="fullBtn" type="button" disabled><span>Enhance full video</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-top"><strong id="statusText">Preparing your video…</strong><span id="progressPercent">0%</span></div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <button id="cancelBtn" class="text-button cancel-button" type="button">Cancel processing</button>
+      </div>
+      <div class="message error-message" id="errorMessage" role="alert" hidden></div>
+      <div class="message info-message" id="infoMessage" role="status" hidden></div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="workspace-head"><div><div class="step-label">03 / YOUR RESULT</div><h2>Before & after</h2></div><span class="complete-tag">✓ COMPLETE</span></div>
+      <div class="video-grid">
+        <figure><video id="originalVideo" controls playsinline muted></video><figcaption>ORIGINAL</figcaption></figure>
+        <figure><video id="enhancedVideo" controls playsinline></video><figcaption id="enhancedCaption">AI ENHANCED</figcaption></figure>
+      </div>
+      <a id="downloadLink" class="btn btn-primary download-btn" download="videopilot-enhanced.mp4">Download enhanced MP4 <span>↓</span></a>
+    </section>
+
+    <section class="how-section">
+      <div class="eyebrow">SIMPLE. PRIVATE. YOURS.</div><h2>How VideoPilot works</h2>
+      <div class="how-grid">
+        <article><span>01</span><h3>Choose a video</h3><p>Select a supported video file from your device.</p></article>
+        <article><span>02</span><h3>AI enhances frames</h3><p>Real-ESRGAN runs locally using WebGPU where supported.</p></article>
+        <article><span>03</span><h3>Save your result</h3><p>Preview the enhanced clip and download your MP4.</p></article>
+      </div>
+    </section>
+    <section class="compat-note"><strong>Best experience</strong><p>Use an up-to-date desktop version of Chrome or Edge with WebGPU enabled. Many phones and some browsers do not support the graphics features this AI engine needs. Keep this tab open while processing.</p></section>
+  </main>
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">▶</span><span>VideoPilot <b>AI</b></span></a><span>Free browser-based video enhancement · Your files stay yours.</span><a href="https://github.com/jamalsb/VideoPilot-AI" target="_blank" rel="noreferrer">Open source project ↗</a></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
