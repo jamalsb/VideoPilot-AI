@@ -1,5 +1,7 @@
 # VideoPilot AI
 
+Live site: https://videopilot-ai.pages.dev
+
 A free, browser-based AI video enhancer. Video frames are processed locally on the visitor's device using WebGPU and Real-ESRGAN. The app does not upload user videos to a server.
 
 ## Features in this first release
